@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Rohit Tripathi, Senior Front-End Developer, Angular Specialist, Micro Frontend Architect">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Rohit Tripathi, Senior Front-End Developer, Angular Specialist, Micro Frontend Architect">
   <title>Rohit Tripathi — Senior Front-End Developer · Angular Specialist · Micro Frontend Architect</title>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#020617"/>
+      <stop offset=".55" stop-color="#0B1020"/>
       <stop offset="1" stop-color="#0E1223"/>
     </linearGradient>
 
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#1E293B" stroke-width="1"/>
     </pattern>
+
+    <radialGradient id="vignette" cx=".5" cy=".45" r=".75">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </radialGradient>
 
     <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#DD0031" stop-opacity="0"/>
@@ -18,122 +24,274 @@
     </linearGradient>
 
     <linearGradient id="nameFill" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#F8FAFC"/>
-      <stop offset="0.65" stop-color="#F8FAFC"/>
-      <stop offset="1" stop-color="#94A3B8"/>
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#F1F5F9"/>
+      <stop offset="1" stop-color="#C9D4E6"/>
+    </linearGradient>
+
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DD0031"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="cardFace" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#10172C"/>
+      <stop offset="1" stop-color="#0A0F1E"/>
+    </linearGradient>
+
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#F8FAFC" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#F8FAFC" stop-opacity="0"/>
     </linearGradient>
 
     <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="52"/>
     </filter>
 
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <filter id="cardLift" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+
     <clipPath id="typeClip">
-      <rect x="60" y="56" width="470" height="34">
+      <rect x="56" y="98" width="470" height="30">
         <animate attributeName="width"
                  values="0;24;48;72;96;120;144;168;192;216;240;264;288;312;336;360;384;408;432;456;470"
                  keyTimes="0;.05;.1;.15;.2;.25;.3;.35;.4;.45;.5;.55;.6;.65;.7;.75;.8;.85;.9;.95;1"
-                 calcMode="discrete" dur="1.9s" fill="freeze"/>
+                 calcMode="discrete" dur="1.6s" begin=".4s" fill="freeze"/>
+      </rect>
+    </clipPath>
+
+    <clipPath id="lastLineClip">
+      <rect x="700" y="278" width="300" height="22">
+        <animate attributeName="width" values="0;40;90;140;190;240;300"
+                 keyTimes="0;.17;.33;.5;.67;.83;1"
+                 calcMode="discrete" dur=".9s" begin="2.5s" fill="freeze"/>
       </rect>
     </clipPath>
 
     <style>
       .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
       .sans { font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .kw   { fill: #DD0031; }
+      .fn   { fill: #60A5FA; }
+      .str  { fill: #38BDF8; }
+      .pl   { fill: #CBD5E1; }
+      .pun  { fill: #64748B; }
+      .cmt  { fill: #475569; font-style: italic; }
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; }
       }
     </style>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DD0031"/><stop offset=".55" stop-color="#7C3AED"/><stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
   </defs>
 
-  <rect width="1200" height="340" fill="url(#bg)"/>
-  <rect width="1200" height="340" fill="url(#grid)" opacity="0.55"/>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#grid)" opacity="0.5"/>
 
   <!-- ambient drift -->
-  <g filter="url(#soft)" opacity="0.5">
-    <circle cx="180" cy="90" r="120" fill="#DD0031" opacity="0.35">
-      <animate attributeName="cx" values="180;300;180" dur="14s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="90;150;90" dur="11s" repeatCount="indefinite"/>
+  <g filter="url(#soft)" opacity="0.55">
+    <circle cx="180" cy="110" r="130" fill="#DD0031" opacity="0.34">
+      <animate attributeName="cx" values="180;320;180" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="110;180;110" dur="11s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="1010" cy="260" r="140" fill="#2563EB" opacity="0.32">
-      <animate attributeName="cx" values="1010;890;1010" dur="16s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="260;190;260" dur="13s" repeatCount="indefinite"/>
+    <circle cx="960" cy="330" r="150" fill="#2563EB" opacity="0.3">
+      <animate attributeName="cx" values="960;840;960" dur="16s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="330;240;330" dur="13s" repeatCount="indefinite"/>
     </circle>
   </g>
+  <rect width="1200" height="420" fill="url(#vignette)"/>
 
   <!-- top accent sweep -->
   <rect x="0" y="0" width="420" height="3" fill="url(#sweep)">
     <animate attributeName="x" values="-420;1200" dur="5s" repeatCount="indefinite"/>
   </rect>
 
+  <!-- ============ LEFT: identity ============ -->
+
+  <!-- availability pill -->
+  <g>
+    <animate attributeName="opacity" values="0;1" dur=".5s" begin=".2s" fill="freeze"/>
+    <rect x="56" y="44" width="236" height="30" rx="15" fill="#0E1223" stroke="#1E3A2F"/>
+    <circle cx="76" cy="59" r="4.5" fill="#22C55E">
+      <animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="76" cy="59" r="4.5" fill="#22C55E" opacity="0">
+      <animate attributeName="r" values="4.5;13" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".5;0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="92" y="64" class="mono" font-size="12" fill="#86EFAC" letter-spacing="1.4">OPEN TO ARCHITECT ROLES</text>
+  </g>
+
   <!-- terminal prompt, typed -->
   <g clip-path="url(#typeClip)">
-    <text x="60" y="82" class="mono" font-size="20" fill="#94A3B8">
+    <text x="56" y="120" class="mono" font-size="18" fill="#94A3B8">
       <tspan fill="#DD0031">~/pune</tspan><tspan fill="#475569"> $ </tspan><tspan fill="#94A3B8">ng serve --project </tspan><tspan fill="#2563EB">rohit-tripathi</tspan>
     </text>
   </g>
-  <rect x="534" y="62" width="11" height="24" fill="#DD0031">
-    <animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite" begin="1.9s"/>
-    <animate attributeName="opacity" values="0" dur="1.9s" fill="remove"/>
+  <rect x="512" y="102" width="10" height="22" fill="#DD0031">
+    <animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite" begin="1.6s"/>
+    <animate attributeName="opacity" values="0" dur="1.6s" fill="remove"/>
   </rect>
 
   <!-- name -->
-  <g>
-    <animate attributeName="opacity" values="0;1" dur=".5s" begin="1.6s" fill="freeze"/>
-    <animateTransform attributeName="transform" type="translate" values="0 18;0 0" dur=".5s" begin="1.6s" fill="freeze"/>
-    <text x="58" y="162" class="sans" font-size="66" font-weight="700" letter-spacing="-2" fill="url(#nameFill)">Rohit Tripathi</text>
+  <g filter="url(#glow)">
+    <animate attributeName="opacity" values="0;1" dur=".5s" begin="1.3s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" values="0 18;0 0" dur=".5s" begin="1.3s" fill="freeze"/>
+    <text x="54" y="192" class="sans" font-size="68" font-weight="700" letter-spacing="-2.5" fill="url(#nameFill)">Rohit Tripathi</text>
   </g>
+
+  <!-- accent rule -->
+  <rect x="56" y="208" width="300" height="3" rx="1.5" fill="url(#rule)">
+    <animate attributeName="width" values="0;300" dur=".6s" begin="1.7s" fill="freeze"/>
+  </rect>
 
   <!-- role line -->
   <g>
-    <animate attributeName="opacity" values="0;1" dur=".45s" begin="1.95s" fill="freeze"/>
-    <animateTransform attributeName="transform" type="translate" values="0 14;0 0" dur=".45s" begin="1.95s" fill="freeze"/>
-    <text x="60" y="200" class="mono" font-size="19" fill="#CBD5E1">
-      Senior Front-End Developer<tspan fill="#DD0031"> · </tspan>Angular Specialist<tspan fill="#DD0031"> · </tspan>Micro Frontend Architect
+    <animate attributeName="opacity" values="0;1" dur=".45s" begin="1.8s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" values="0 14;0 0" dur=".45s" begin="1.8s" fill="freeze"/>
+    <text x="56" y="244" class="mono" font-size="17" fill="#CBD5E1">
+      Senior Front-End Developer<tspan fill="#DD0031"> · </tspan>Angular Specialist
+    </text>
+    <text x="56" y="268" class="mono" font-size="17" fill="#CBD5E1">
+      Micro Frontend Architect<tspan fill="#2563EB"> · </tspan><tspan fill="#94A3B8">Pune, India · remote</tspan>
     </text>
   </g>
 
   <!-- chips -->
-  <g class="mono" font-size="14">
+  <g class="mono" font-size="13">
     <g>
-      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.25s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.25s" fill="freeze"/>
-      <rect x="60" y="236" width="146" height="34" rx="4" fill="#0E1223" stroke="#334155"/>
-      <text x="78" y="258" fill="#F8FAFC">12+ yrs shipping</text>
+      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.15s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.15s" fill="freeze"/>
+      <rect x="56" y="296" width="136" height="32" rx="16" fill="#0E1223" stroke="#DD0031" stroke-opacity=".45"/>
+      <text x="74" y="317" fill="#F8FAFC">12+ yrs shipping</text>
     </g>
     <g>
-      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.31s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.31s" fill="freeze"/>
-      <rect x="218" y="236" width="160" height="34" rx="4" fill="#0E1223" stroke="#334155"/>
-      <text x="236" y="258" fill="#F8FAFC">Angular v2 → v20</text>
+      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.22s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.22s" fill="freeze"/>
+      <rect x="202" y="296" width="150" height="32" rx="16" fill="#0E1223" stroke="#334155"/>
+      <text x="220" y="317" fill="#F8FAFC">Angular v2 → v20</text>
     </g>
     <g>
-      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.37s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.37s" fill="freeze"/>
-      <rect x="390" y="236" width="190" height="34" rx="4" fill="#0E1223" stroke="#334155"/>
-      <text x="408" y="258" fill="#F8FAFC">Module Federation</text>
+      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.29s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.29s" fill="freeze"/>
+      <rect x="362" y="296" width="166" height="32" rx="16" fill="#0E1223" stroke="#2563EB" stroke-opacity=".45"/>
+      <text x="380" y="317" fill="#F8FAFC">Module Federation</text>
     </g>
     <g>
-      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.43s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.43s" fill="freeze"/>
-      <rect x="592" y="236" width="98" height="34" rx="4" fill="#0E1223" stroke="#334155"/>
-      <text x="610" y="258" fill="#F8FAFC">NgRx</text>
-    </g>
-    <g>
-      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.49s" fill="freeze"/>
-      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.49s" fill="freeze"/>
-      <rect x="702" y="236" width="178" height="34" rx="4" fill="#0E1223" stroke="#334155"/>
-      <text x="720" y="258" fill="#94A3B8">Pune, India · remote</text>
+      <animate attributeName="opacity" values="0;1" dur=".4s" begin="2.36s" fill="freeze"/>
+      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur=".4s" begin="2.36s" fill="freeze"/>
+      <rect x="538" y="296" width="72" height="32" rx="16" fill="#0E1223" stroke="#334155"/>
+      <text x="556" y="317" fill="#F8FAFC">NgRx</text>
     </g>
   </g>
 
-  <!-- live build bar -->
-  <g transform="translate(60 296)">
-    <rect width="1080" height="4" rx="2" fill="#1E293B"/>
-    <rect width="1080" height="4" rx="2" fill="#DD0031">
-      <animate attributeName="width" values="0;1080" dur="2.6s" begin="2.6s" fill="freeze"/>
+  <!-- ============ RIGHT: code editor ============ -->
+  <g filter="url(#cardLift)">
+    <animate attributeName="opacity" values="0;1" dur=".6s" begin=".5s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" values="22 0;0 0" dur=".6s" begin=".5s" fill="freeze"/>
+
+    <rect x="648" y="44" width="496" height="316" rx="12" fill="url(#cardFace)" stroke="#263149"/>
+    <!-- window chrome -->
+    <path d="M648 56a12 12 0 0 1 12-12h472a12 12 0 0 1 12 12v28H648z" fill="#131B30"/>
+    <line x1="648" y1="84" x2="1144" y2="84" stroke="#263149"/>
+    <circle cx="672" cy="64" r="5" fill="#DD0031"/>
+    <circle cx="690" cy="64" r="5" fill="#F59E0B"/>
+    <circle cx="708" cy="64" r="5" fill="#22C55E"/>
+    <text x="730" y="69" class="mono" font-size="12" fill="#64748B">app.routes.ts</text>
+    <text x="1040" y="69" class="mono" font-size="11" fill="#475569">TypeScript</text>
+
+    <!-- gutter -->
+    <rect x="648" y="85" width="44" height="238" fill="#0A0F1E"/>
+    <line x1="692" y1="85" x2="692" y2="323" stroke="#1B2438"/>
+    <g class="mono" font-size="11" fill="#3E4A63" text-anchor="end">
+      <text x="680" y="112">1</text>
+      <text x="680" y="135">2</text>
+      <text x="680" y="158">3</text>
+      <text x="680" y="181">4</text>
+      <text x="680" y="204">5</text>
+      <text x="680" y="227">6</text>
+      <text x="680" y="250">7</text>
+      <text x="680" y="273">8</text>
+      <text x="680" y="296">9</text>
+    </g>
+
+    <!-- code -->
+    <g class="mono" font-size="13.5" xml:space="preserve">
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="1.0s" fill="freeze"/>
+        <text x="704" y="112"><tspan class="cmt">// one shell, six federated remotes</tspan></text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="1.15s" fill="freeze"/>
+        <text x="704" y="135"><tspan class="kw">export const</tspan><tspan class="pl"> routes</tspan><tspan class="pun">: </tspan><tspan class="fn">Routes</tspan><tspan class="pun"> = [</tspan></text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="1.3s" fill="freeze"/>
+        <text x="720" y="158"><tspan class="pun">{ </tspan><tspan class="pl">path</tspan><tspan class="pun">: </tspan><tspan class="str">'markush'</tspan><tspan class="pun">,</tspan></text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="1.45s" fill="freeze"/>
+        <text x="736" y="181"><tspan class="pl">loadChildren</tspan><tspan class="pun">: () =&gt;</tspan></text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="1.6s" fill="freeze"/>
+        <text x="753" y="204"><tspan class="fn">loadRemote</tspan><tspan class="pun">(</tspan><tspan class="str">'markush/Module'</tspan><tspan class="pun">)</tspan></text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="1.75s" fill="freeze"/>
+        <text x="769" y="227"><tspan class="pun">.</tspan><tspan class="fn">then</tspan><tspan class="pun">(m =&gt; m.</tspan><tspan class="pl">MarkushModule</tspan><tspan class="pun">),</tspan></text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="1.9s" fill="freeze"/>
+        <text x="736" y="250"><tspan class="pl">canMatch</tspan><tspan class="pun">: [</tspan><tspan class="fn">authGuard</tspan><tspan class="pun">, </tspan><tspan class="fn">roleGuard</tspan><tspan class="pun">],</tspan></text>
+      </g>
+      <g>
+        <animate attributeName="opacity" values="0;1" dur=".3s" begin="2.05s" fill="freeze"/>
+        <text x="720" y="273"><tspan class="pun">},</tspan></text>
+      </g>
+      <g clip-path="url(#lastLineClip)">
+        <text x="704" y="296"><tspan class="pun">];</tspan><tspan class="cmt">  // +5 more, loaded on role</tspan></text>
+      </g>
+    </g>
+
+    <!-- caret -->
+    <rect x="708" y="284" width="8" height="16" fill="#DD0031" opacity="0">
+      <animate attributeName="opacity" values="0;1" dur=".01s" begin="3.4s" fill="freeze"/>
+      <animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="indefinite" begin="3.4s"/>
+      <animate attributeName="x" values="708;752;800;852;900;950" keyTimes="0;.17;.33;.5;.67;1"
+               calcMode="discrete" dur=".9s" begin="2.5s" fill="freeze"/>
     </rect>
-    <text x="0" y="26" class="mono" font-size="12" fill="#475569">
-      <animate attributeName="opacity" values="0;1" dur=".4s" begin="5.2s" fill="freeze"/>
+
+    <!-- status bar -->
+    <line x1="648" y1="323" x2="1144" y2="323" stroke="#263149"/>
+    <circle cx="672" cy="342" r="4" fill="#22C55E">
+      <animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="686" y="346" class="mono" font-size="11" fill="#64748B">compiled successfully</text>
+    <text x="1000" y="346" class="mono" font-size="11" fill="#475569">Angular 20 · NgRx · MFE</text>
+
+    <!-- shine pass -->
+    <rect x="-200" y="44" width="180" height="316" fill="url(#shine)">
+      <animate attributeName="x" values="-200;1200" dur="7s" begin="3s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- live build bar -->
+  <g transform="translate(56 382)">
+    <rect width="1088" height="4" rx="2" fill="#1E293B"/>
+    <rect width="1088" height="4" rx="2" fill="url(#bar)">
+      <animate attributeName="width" values="0;1088" dur="2.4s" begin="2.4s" fill="freeze"/>
+    </rect>
+    <text x="0" y="24" class="mono" font-size="12" fill="#475569">
+      <animate attributeName="opacity" values="0;1" dur=".4s" begin="4.8s" fill="freeze"/>
       Build at 100% — 6 remotes federated, 18 projects on one UI library.
     </text>
   </g>

@@ -4,30 +4,66 @@
   <defs>
     <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#020617"/>
-      <stop offset="1" stop-color="#0B1020"/>
+      <stop offset=".55" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#0E1223"/>
     </linearGradient>
     <pattern id="agrid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#151B2E" stroke-width="1"/>
     </pattern>
-    <filter id="aglow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="4"/>
+    <radialGradient id="avig" cx=".5" cy=".45" r=".78">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </radialGradient>
+
+    <linearGradient id="aface" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#121A2E"/>
+      <stop offset="1" stop-color="#0A0F1E"/>
+    </linearGradient>
+    <linearGradient id="ashell" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#151D33"/>
+      <stop offset="1" stop-color="#0A0F1E"/>
+    </linearGradient>
+    <linearGradient id="spineR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF4D6D"/>
+      <stop offset="1" stop-color="#DD0031"/>
+    </linearGradient>
+    <linearGradient id="spineB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="arule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DD0031"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="aglow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <filter id="alift" x="-20%" y="-30%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+
     <style>
       .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
       .sans { font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-      .lbl  { fill: #94A3B8; font-size: 13px; }
       @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
     </style>
   </defs>
 
   <rect width="1200" height="600" fill="url(#abg)"/>
   <rect width="1200" height="600" fill="url(#agrid)" opacity="0.6"/>
+  <rect width="1200" height="600" fill="url(#avig)"/>
 
+  <!-- header -->
   <text x="60" y="52" class="sans" font-size="24" font-weight="700" fill="#F8FAFC">SKP Portal — Micro Frontend Architecture</text>
-  <text x="60" y="76" class="mono" font-size="13" fill="#64748B">@angular-architects/module-federation · one shell, six independently deployed remotes</text>
+  <rect x="60" y="62" width="300" height="2" rx="1" fill="url(#arule)">
+    <animate attributeName="width" values="0;300" dur=".8s" fill="freeze"/>
+  </rect>
+  <text x="60" y="86" class="mono" font-size="13" fill="#64748B">@angular-architects/module-federation · one shell, six independently deployed remotes</text>
 
   <!-- flow paths -->
-  <g fill="none" stroke="#334155" stroke-width="1.5">
+  <g fill="none" stroke="#273449" stroke-width="1.5">
     <path id="p1" d="M490 315 C 565 315, 570 123, 630 123"/>
     <path id="p2" d="M490 315 C 565 315, 570 201, 630 201"/>
     <path id="p3" d="M490 315 C 565 315, 570 279, 630 279"/>
@@ -36,104 +72,142 @@
     <path id="p6" d="M490 315 C 565 315, 570 513, 630 513"/>
   </g>
 
+  <!-- dashed current flowing along each wire -->
+  <g fill="none" stroke-width="1.5" stroke-dasharray="5 11" opacity=".85">
+    <use href="#p1" xlink:href="#p1" stroke="#DD0031"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.6s" repeatCount="indefinite"/></use>
+    <use href="#p2" xlink:href="#p2" stroke="#DD0031"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.6s" begin=".2s" repeatCount="indefinite"/></use>
+    <use href="#p3" xlink:href="#p3" stroke="#2563EB"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.6s" begin=".4s" repeatCount="indefinite"/></use>
+    <use href="#p4" xlink:href="#p4" stroke="#2563EB"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.6s" begin=".6s" repeatCount="indefinite"/></use>
+    <use href="#p5" xlink:href="#p5" stroke="#DD0031"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.6s" begin=".8s" repeatCount="indefinite"/></use>
+    <use href="#p6" xlink:href="#p6" stroke="#2563EB"><animate attributeName="stroke-dashoffset" values="48;0" dur="1.6s" begin="1s" repeatCount="indefinite"/></use>
+  </g>
+
   <!-- animated payloads: remoteEntry.js chunks travelling to each remote -->
   <g filter="url(#aglow)">
-    <circle r="5" fill="#DD0031"><animateMotion dur="2.4s" begin="0s"   repeatCount="indefinite"><mpath href="#p1" xlink:href="#p1"/></animateMotion></circle>
-    <circle r="5" fill="#DD0031"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p2" xlink:href="#p2"/></animateMotion></circle>
-    <circle r="5" fill="#2563EB"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#p3" xlink:href="#p3"/></animateMotion></circle>
-    <circle r="5" fill="#2563EB"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p4" xlink:href="#p4"/></animateMotion></circle>
-    <circle r="5" fill="#DD0031"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p5" xlink:href="#p5"/></animateMotion></circle>
-    <circle r="5" fill="#2563EB"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite"><mpath href="#p6" xlink:href="#p6"/></animateMotion></circle>
+    <circle r="5" fill="#FF4D6D"><animateMotion dur="2.4s" begin="0s"   repeatCount="indefinite"><mpath href="#p1" xlink:href="#p1"/></animateMotion></circle>
+    <circle r="5" fill="#FF4D6D"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p2" xlink:href="#p2"/></animateMotion></circle>
+    <circle r="5" fill="#60A5FA"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#p3" xlink:href="#p3"/></animateMotion></circle>
+    <circle r="5" fill="#60A5FA"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p4" xlink:href="#p4"/></animateMotion></circle>
+    <circle r="5" fill="#FF4D6D"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#p5" xlink:href="#p5"/></animateMotion></circle>
+    <circle r="5" fill="#60A5FA"><animateMotion dur="2.4s" begin="2.0s" repeatCount="indefinite"><mpath href="#p6" xlink:href="#p6"/></animateMotion></circle>
   </g>
 
   <!-- shell -->
-  <g>
-    <rect x="60" y="150" width="430" height="330" rx="6" fill="#0E1223" stroke="#DD0031" stroke-width="1.5"/>
-    <rect x="60" y="150" width="430" height="330" rx="6" fill="none" stroke="#DD0031" stroke-width="1.5" opacity="0.6">
+  <g filter="url(#alift)">
+    <rect x="60" y="150" width="430" height="330" rx="14" fill="url(#ashell)" stroke="#DD0031" stroke-width="1.5" stroke-opacity=".55"/>
+    <rect x="60" y="150" width="430" height="330" rx="14" fill="none" stroke="#DD0031" stroke-width="1.5" opacity="0.6">
       <animate attributeName="opacity" values="0.6;0.08;0.6" dur="3.2s" repeatCount="indefinite"/>
     </rect>
 
-    <text x="86" y="186" class="mono" font-size="12" fill="#DD0031">HOST · SHELL</text>
-    <text x="86" y="216" class="sans" font-size="22" font-weight="700" fill="#F8FAFC">Scientific Knowledge Platform</text>
+    <text x="86" y="186" class="mono" font-size="12" fill="#FF4D6D" letter-spacing="1.5">HOST · SHELL</text>
+
+    <!-- live pill -->
+    <rect x="380" y="170" width="84" height="22" rx="11" fill="#22C55E" fill-opacity=".12" stroke="#22C55E" stroke-opacity=".4"/>
+    <circle cx="394" cy="181" r="3.5" fill="#22C55E">
+      <animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="404" y="185" class="mono" font-size="10.5" fill="#86EFAC" letter-spacing="1">IN PROD</text>
+
+    <text x="86" y="218" class="sans" font-size="22" font-weight="700" fill="#F8FAFC">Scientific Knowledge Platform</text>
 
     <g class="mono" font-size="12.5">
-      <rect x="86" y="238" width="378" height="42" rx="4" fill="#111830" stroke="#334155"/>
-      <text x="102" y="264" fill="#CBD5E1">Manifest-driven dynamic remote loader</text>
+      <rect x="86" y="240" width="378" height="42" rx="8" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="86" y="240" width="3" height="42" rx="1.5" fill="url(#spineR)"/>
+      <text x="104" y="266" fill="#CBD5E1">Manifest-driven dynamic remote loader</text>
 
-      <rect x="86" y="290" width="378" height="42" rx="4" fill="#111830" stroke="#334155"/>
-      <text x="102" y="316" fill="#CBD5E1">Module cache · retry · request cancellation</text>
+      <rect x="86" y="292" width="378" height="42" rx="8" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="86" y="292" width="3" height="42" rx="1.5" fill="url(#spineB)"/>
+      <text x="104" y="318" fill="#CBD5E1">Module cache · retry · request cancellation</text>
 
-      <rect x="86" y="342" width="378" height="42" rx="4" fill="#111830" stroke="#334155"/>
-      <text x="102" y="368" fill="#CBD5E1">NgRx Store + Effects · session hydration</text>
+      <rect x="86" y="344" width="378" height="42" rx="8" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="86" y="344" width="3" height="42" rx="1.5" fill="url(#spineR)"/>
+      <text x="104" y="370" fill="#CBD5E1">NgRx Store + Effects · session hydration</text>
 
-      <rect x="86" y="394" width="378" height="42" rx="4" fill="#111830" stroke="#334155"/>
-      <text x="102" y="420" fill="#CBD5E1">CyberArk OAuth2 · multi-guard routes · RBAC</text>
+      <rect x="86" y="396" width="378" height="42" rx="8" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="86" y="396" width="3" height="42" rx="1.5" fill="url(#spineB)"/>
+      <text x="104" y="422" fill="#CBD5E1">CyberArk OAuth2 · multi-guard routes · RBAC</text>
     </g>
-
-    <circle cx="470" cy="315" r="6" fill="#DD0031"/>
-    <circle cx="470" cy="315" r="6" fill="none" stroke="#DD0031">
-      <animate attributeName="r" values="6;20" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite"/>
-    </circle>
   </g>
+
+  <!-- federation port -->
+  <g filter="url(#aglow)">
+    <circle cx="470" cy="315" r="6" fill="#FF4D6D"/>
+  </g>
+  <circle cx="470" cy="315" r="6" fill="none" stroke="#DD0031">
+    <animate attributeName="r" values="6;22" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0" dur="2s" repeatCount="indefinite"/>
+  </circle>
 
   <!-- remotes -->
   <g class="sans">
-    <g>
+    <g filter="url(#alift)">
       <animate attributeName="opacity" values="0;1" dur=".45s" begin="0.1s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" values="16 0;0 0" dur=".45s" begin="0.1s" fill="freeze"/>
-      <rect x="630" y="90" width="510" height="66" rx="5" fill="#0E1223" stroke="#334155"/>
-      <rect x="630" y="90" width="3" height="66" fill="#DD0031"/>
-      <text x="656" y="121" font-size="17" font-weight="600" fill="#F8FAFC">User Management</text>
-      <text x="656" y="142" class="mono" font-size="11.5" fill="#64748B">remote · roles, entitlements, RBAC source of truth</text>
+      <rect x="630" y="90" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="630" y="90" width="4" height="66" rx="2" fill="url(#spineR)"/>
+      <circle cx="652" cy="123" r="4" fill="#FF4D6D" opacity=".9"/>
+      <text x="670" y="118" font-size="17" font-weight="600" fill="#F8FAFC">User Management</text>
+      <text x="670" y="139" class="mono" font-size="11.5" fill="#64748B">remote · roles, entitlements, RBAC source of truth</text>
+      <text x="1120" y="127" class="mono" font-size="11" fill="#475569" text-anchor="end">/user-management</text>
     </g>
 
-    <g>
+    <g filter="url(#alift)">
       <animate attributeName="opacity" values="0;1" dur=".45s" begin="0.16s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" values="16 0;0 0" dur=".45s" begin="0.16s" fill="freeze"/>
-      <rect x="630" y="168" width="510" height="66" rx="5" fill="#0E1223" stroke="#334155"/>
-      <rect x="630" y="168" width="3" height="66" fill="#DD0031"/>
-      <text x="656" y="199" font-size="17" font-weight="600" fill="#F8FAFC">Acquisition</text>
-      <text x="656" y="220" class="mono" font-size="11.5" fill="#64748B">remote · scientific content intake pipelines</text>
+      <rect x="630" y="168" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="630" y="168" width="4" height="66" rx="2" fill="url(#spineR)"/>
+      <circle cx="652" cy="201" r="4" fill="#FF4D6D" opacity=".9"/>
+      <text x="670" y="196" font-size="17" font-weight="600" fill="#F8FAFC">Acquisition</text>
+      <text x="670" y="217" class="mono" font-size="11.5" fill="#64748B">remote · scientific content intake pipelines</text>
+      <text x="1120" y="205" class="mono" font-size="11" fill="#475569" text-anchor="end">/acquisition</text>
     </g>
 
-    <g>
+    <g filter="url(#alift)">
       <animate attributeName="opacity" values="0;1" dur=".45s" begin="0.22s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" values="16 0;0 0" dur=".45s" begin="0.22s" fill="freeze"/>
-      <rect x="630" y="246" width="510" height="66" rx="5" fill="#0E1223" stroke="#334155"/>
-      <rect x="630" y="246" width="3" height="66" fill="#2563EB"/>
-      <text x="656" y="277" font-size="17" font-weight="600" fill="#F8FAFC">Document Authority</text>
-      <text x="656" y="298" class="mono" font-size="11.5" fill="#64748B">remote · provenance and curation workflows</text>
+      <rect x="630" y="246" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="630" y="246" width="4" height="66" rx="2" fill="url(#spineB)"/>
+      <circle cx="652" cy="279" r="4" fill="#60A5FA" opacity=".9"/>
+      <text x="670" y="274" font-size="17" font-weight="600" fill="#F8FAFC">Document Authority</text>
+      <text x="670" y="295" class="mono" font-size="11.5" fill="#64748B">remote · provenance and curation workflows</text>
+      <text x="1120" y="283" class="mono" font-size="11" fill="#475569" text-anchor="end">/document-authority</text>
     </g>
 
-    <g>
+    <g filter="url(#alift)">
       <animate attributeName="opacity" values="0;1" dur=".45s" begin="0.28s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" values="16 0;0 0" dur=".45s" begin="0.28s" fill="freeze"/>
-      <rect x="630" y="324" width="510" height="66" rx="5" fill="#0E1223" stroke="#334155"/>
-      <rect x="630" y="324" width="3" height="66" fill="#2563EB"/>
-      <text x="656" y="355" font-size="17" font-weight="600" fill="#F8FAFC">Document Analysis</text>
-      <text x="656" y="376" class="mono" font-size="11.5" fill="#64748B">remote · full-text and structure extraction</text>
+      <rect x="630" y="324" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="630" y="324" width="4" height="66" rx="2" fill="url(#spineB)"/>
+      <circle cx="652" cy="357" r="4" fill="#60A5FA" opacity=".9"/>
+      <text x="670" y="352" font-size="17" font-weight="600" fill="#F8FAFC">Document Analysis</text>
+      <text x="670" y="373" class="mono" font-size="11.5" fill="#64748B">remote · full-text and structure extraction</text>
+      <text x="1120" y="361" class="mono" font-size="11" fill="#475569" text-anchor="end">/document-analysis</text>
     </g>
 
-    <g>
+    <g filter="url(#alift)">
       <animate attributeName="opacity" values="0;1" dur=".45s" begin="0.34s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" values="16 0;0 0" dur=".45s" begin="0.34s" fill="freeze"/>
-      <rect x="630" y="402" width="510" height="66" rx="5" fill="#0E1223" stroke="#334155"/>
-      <rect x="630" y="402" width="3" height="66" fill="#DD0031"/>
-      <text x="656" y="433" font-size="17" font-weight="600" fill="#F8FAFC">Reaction Analysis</text>
-      <text x="656" y="454" class="mono" font-size="11.5" fill="#64748B">remote · reaction schemes and conditions</text>
+      <rect x="630" y="402" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="630" y="402" width="4" height="66" rx="2" fill="url(#spineR)"/>
+      <circle cx="652" cy="435" r="4" fill="#FF4D6D" opacity=".9"/>
+      <text x="670" y="430" font-size="17" font-weight="600" fill="#F8FAFC">Reaction Analysis</text>
+      <text x="670" y="451" class="mono" font-size="11.5" fill="#64748B">remote · reaction schemes and conditions</text>
+      <text x="1120" y="439" class="mono" font-size="11" fill="#475569" text-anchor="end">/reaction-analysis</text>
     </g>
 
-    <g>
+    <g filter="url(#alift)">
       <animate attributeName="opacity" values="0;1" dur=".45s" begin="0.4s" fill="freeze"/>
       <animateTransform attributeName="transform" type="translate" values="16 0;0 0" dur=".45s" begin="0.4s" fill="freeze"/>
-      <rect x="630" y="480" width="510" height="66" rx="5" fill="#0E1223" stroke="#334155"/>
-      <rect x="630" y="480" width="3" height="66" fill="#2563EB"/>
-      <text x="656" y="511" font-size="17" font-weight="600" fill="#F8FAFC">Markush Analysis</text>
-      <text x="656" y="532" class="mono" font-size="11.5" fill="#64748B">remote · generic chemical structure search</text>
+      <rect x="630" y="480" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
+      <rect x="630" y="480" width="4" height="66" rx="2" fill="url(#spineB)"/>
+      <circle cx="652" cy="513" r="4" fill="#60A5FA" opacity=".9"/>
+      <text x="670" y="508" font-size="17" font-weight="600" fill="#F8FAFC">Markush Analysis</text>
+      <text x="670" y="529" class="mono" font-size="11.5" fill="#64748B">remote · generic chemical structure search</text>
+      <text x="1120" y="517" class="mono" font-size="11" fill="#475569" text-anchor="end">/markush</text>
     </g>
   </g>
 
-  <text x="60" y="520" class="mono" font-size="12" fill="#475569">Role-based selective preloading: only the remotes a user can reach are fetched.</text>
-  <text x="60" y="542" class="mono" font-size="12" fill="#475569">Every remote ships on its own release train. The shell never redeploys for them.</text>
+  <text x="60" y="520" class="mono" font-size="12" fill="#475569">Role-based selective preloading: only the remotes</text>
+  <text x="60" y="542" class="mono" font-size="12" fill="#475569">a user can reach are fetched. Every remote ships</text>
+  <text x="60" y="564" class="mono" font-size="12" fill="#475569">on its own release train.</text>
 </svg>
