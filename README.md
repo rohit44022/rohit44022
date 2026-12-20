@@ -86,23 +86,6 @@ One themed, versioned surface instead of eighteen that drift.
 <img src="https://img.shields.io/badge/Design-EC4899?style=flat-square&logoColor=white" alt="Design" /> &nbsp;Figma · Bootstrap Studio · VS Blend <br>
 <img src="https://img.shields.io/badge/AI_assisted-A78BFA?style=flat-square&logoColor=white" alt="AI assisted" /> &nbsp;GitHub Copilot · Windsurf · Claude <br>
 
-<p>
-  <img src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/RxJS-B7178C?style=flat-square&logo=reactivex&logoColor=white" alt="RxJS" />
-  <img src="https://img.shields.io/badge/NgRx-BA2BD2?style=flat-square&logo=redux&logoColor=white" alt="NgRx" />
-  <img src="https://img.shields.io/badge/Module_Federation-2563EB?style=flat-square&logo=webpack&logoColor=white" alt="Webpack Module Federation" />
-  <img src="https://img.shields.io/badge/Nx_Monorepo-143055?style=flat-square&logo=nx&logoColor=white" alt="Monorepo" />
-  <img src="https://img.shields.io/badge/Angular_Material-3F51B5?style=flat-square&logo=angular&logoColor=white" alt="Angular Material" />
-  <img src="https://img.shields.io/badge/PrimeNG-07C160?style=flat-square&logo=primefaces&logoColor=white" alt="PrimeNG" />
-  <img src="https://img.shields.io/badge/SCSS-CC6699?style=flat-square&logo=sass&logoColor=white" alt="SCSS" />
-  <img src="https://img.shields.io/badge/AG_Grid-0F172A?style=flat-square&logoColor=white" alt="AG Grid" />
-  <img src="https://img.shields.io/badge/Highcharts-8085E9?style=flat-square&logo=highcharts&logoColor=white" alt="Highcharts" />
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white" alt="AWS" />
-  <img src="https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white" alt="Figma" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
-</p>
-
 ---
 
 ## Selected work
@@ -120,8 +103,7 @@ them feel like one application.
 
 - Manifest-driven remote loader
 - Module cache, retry, request cancellation
-- Preloading based on your role
-- NgRx session hydration
+- Role-based preloading, NgRx session hydration
 - CyberArk OAuth2 + multi-guard routes
 
 </td>
@@ -171,14 +153,6 @@ business problem, not a UX nitpick.
 <p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=rohit44022&show_icons=true&hide_border=true&bg_color=0E1223&title_color=DD0031&text_color=94A3B8&icon_color=2563EB&ring_color=DD0031" alt="Rohit's GitHub stats" />
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rohit44022&layout=compact&hide_border=true&bg_color=0E1223&title_color=DD0031&text_color=94A3B8&langs_count=8" alt="Most used languages" />
-</p>
-
-<p align="center">
-  <img width="98%" src="https://streak-stats.demolab.com?user=rohit44022&hide_border=true&background=0E1223&border=334155&stroke=334155&ring=DD0031&fire=DD0031&currStreakLabel=F8FAFC&sideLabels=94A3B8&dates=94A3B8&sideNums=F8FAFC&currStreakNum=F8FAFC" alt="GitHub streak" />
-</p>
-
-<p align="center">
-  <img width="98%" src="https://github-readme-activity-graph.vercel.app/graph?username=rohit44022&bg_color=0E1223&color=F8FAFC&title_color=DD0031&line=DD0031&point=2563EB&area=true&area_color=DD0031&hide_border=true" alt="Contribution activity graph" />
 </p>
 
 <p align="center">
