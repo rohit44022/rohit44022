@@ -142,15 +142,7 @@ business problem, not a UX nitpick.
 
 ## Track record
 
-| Period | Role | Where | What it was about |
-|---|---|---|---|
-| **Dec 2023 — now** | Senior Front-End Developer / MFE Architect | **ACS International India**, Pune | Architected SKP Portal (Module Federation shell, 6 remotes) and the SKP UI Library used by 18 projects |
-| **Sep 2022 — Nov 2023** | Senior Front-End Developer | **MarketCast LLC**, Remote | Crosstabs analytics dashboards in Angular 14 + Chakra UI; lazy loading and profiling for heavy datasets |
-| **Aug 2019 — Sep 2022** | Front-End Tech Lead | **FIS Global**, Pune | Cleared Derivatives Position Manager for Credit Suisse and Nomura; led a 5-member Angular/Java team |
-| **May 2016 — Aug 2019** | Front-End Developer | **TCS** | AngularJS → Angular 2/7 migrations, migration POCs, Service Portal |
-| **Mar 2014 — Apr 2016** | Junior Developer | **Syntel (Atos)** | .NET MVC applications and third-party API integrations |
-
-**B.E. Computer Science & Engineering**, 2010 — 2014.
+<img src="assets/journey.svg" width="100%" alt="Career journey: ACS International India Dec 2023 to now as Senior Front-End Developer and Micro Frontend Architect; MarketCast LLC Sep 2022 to Nov 2023; FIS Global Aug 2019 to Sep 2022 as Front-End Tech Lead; Tata Consultancy Services May 2016 to Aug 2019; Syntel (Atos) Mar 2014 to Apr 2016; B.E. Computer Science and Engineering 2010 to 2014" />
 
 ---
 
