@@ -56,11 +56,11 @@
   <rect width="1200" height="600" fill="url(#avig)"/>
 
   <!-- header -->
-  <text x="60" y="52" class="sans" font-size="24" font-weight="700" fill="#F8FAFC">SKP Portal — Micro Frontend Architecture</text>
+  <text x="60" y="52" class="sans" font-size="28" font-weight="700" fill="#F8FAFC">SKP Portal — Micro Frontend Architecture</text>
   <rect x="60" y="62" width="300" height="2" rx="1" fill="url(#arule)">
     <animate attributeName="width" values="0;300" dur=".8s" fill="freeze"/>
   </rect>
-  <text x="60" y="86" class="mono" font-size="13" fill="#64748B">@angular-architects/module-federation · one shell, six independently deployed remotes</text>
+  <text x="60" y="86" class="mono" font-size="14.5" fill="#94A3B8">@angular-architects/module-federation · one shell, six independently deployed remotes</text>
 
   <!-- flow paths -->
   <g fill="none" stroke="#273449" stroke-width="1.5">
@@ -99,18 +99,18 @@
       <animate attributeName="opacity" values="0.6;0.08;0.6" dur="3.2s" repeatCount="indefinite"/>
     </rect>
 
-    <text x="86" y="186" class="mono" font-size="12" fill="#FF4D6D" letter-spacing="1.5">HOST · SHELL</text>
+    <text x="86" y="186" class="mono" font-size="13" fill="#FF4D6D" letter-spacing="1.5">HOST · SHELL</text>
 
     <!-- live pill -->
     <rect x="380" y="170" width="84" height="22" rx="11" fill="#22C55E" fill-opacity=".12" stroke="#22C55E" stroke-opacity=".4"/>
     <circle cx="394" cy="181" r="3.5" fill="#22C55E">
       <animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="404" y="185" class="mono" font-size="10.5" fill="#86EFAC" letter-spacing="1">IN PROD</text>
+    <text x="404" y="185" class="mono" font-size="12" fill="#86EFAC" letter-spacing="1">IN PROD</text>
 
-    <text x="86" y="218" class="sans" font-size="22" font-weight="700" fill="#F8FAFC">Scientific Knowledge Platform</text>
+    <text x="86" y="218" class="sans" font-size="24" font-weight="700" fill="#F8FAFC">Scientific Knowledge Platform</text>
 
-    <g class="mono" font-size="12.5">
+    <g class="mono" font-size="13.5">
       <rect x="86" y="240" width="378" height="42" rx="8" fill="url(#aface)" stroke="#2A3650"/>
       <rect x="86" y="240" width="3" height="42" rx="1.5" fill="url(#spineR)"/>
       <text x="104" y="266" fill="#CBD5E1">Manifest-driven dynamic remote loader</text>
@@ -146,9 +146,9 @@
       <rect x="630" y="90" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
       <rect x="630" y="90" width="4" height="66" rx="2" fill="url(#spineR)"/>
       <circle cx="652" cy="123" r="4" fill="#FF4D6D" opacity=".9"/>
-      <text x="670" y="118" font-size="17" font-weight="600" fill="#F8FAFC">User Management</text>
-      <text x="670" y="139" class="mono" font-size="11.5" fill="#64748B">remote · roles, entitlements, RBAC source of truth</text>
-      <text x="1120" y="127" class="mono" font-size="11" fill="#475569" text-anchor="end">/user-management</text>
+      <text x="670" y="118" font-size="18.5" font-weight="600" fill="#F8FAFC">User Management</text>
+      <text x="670" y="142" class="mono" font-size="13" fill="#94A3B8">remote · roles, entitlements, RBAC source of truth</text>
+      <text x="1120" y="118" class="mono" font-size="12.5" fill="#7C8AA3" text-anchor="end">/user-management</text>
     </g>
 
     <g filter="url(#alift)">
@@ -157,9 +157,9 @@
       <rect x="630" y="168" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
       <rect x="630" y="168" width="4" height="66" rx="2" fill="url(#spineR)"/>
       <circle cx="652" cy="201" r="4" fill="#FF4D6D" opacity=".9"/>
-      <text x="670" y="196" font-size="17" font-weight="600" fill="#F8FAFC">Acquisition</text>
-      <text x="670" y="217" class="mono" font-size="11.5" fill="#64748B">remote · scientific content intake pipelines</text>
-      <text x="1120" y="205" class="mono" font-size="11" fill="#475569" text-anchor="end">/acquisition</text>
+      <text x="670" y="196" font-size="18.5" font-weight="600" fill="#F8FAFC">Acquisition</text>
+      <text x="670" y="220" class="mono" font-size="13" fill="#94A3B8">remote · scientific content intake pipelines</text>
+      <text x="1120" y="196" class="mono" font-size="12.5" fill="#7C8AA3" text-anchor="end">/acquisition</text>
     </g>
 
     <g filter="url(#alift)">
@@ -168,9 +168,9 @@
       <rect x="630" y="246" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
       <rect x="630" y="246" width="4" height="66" rx="2" fill="url(#spineB)"/>
       <circle cx="652" cy="279" r="4" fill="#60A5FA" opacity=".9"/>
-      <text x="670" y="274" font-size="17" font-weight="600" fill="#F8FAFC">Document Authority</text>
-      <text x="670" y="295" class="mono" font-size="11.5" fill="#64748B">remote · provenance and curation workflows</text>
-      <text x="1120" y="283" class="mono" font-size="11" fill="#475569" text-anchor="end">/document-authority</text>
+      <text x="670" y="274" font-size="18.5" font-weight="600" fill="#F8FAFC">Document Authority</text>
+      <text x="670" y="298" class="mono" font-size="13" fill="#94A3B8">remote · provenance and curation workflows</text>
+      <text x="1120" y="274" class="mono" font-size="12.5" fill="#7C8AA3" text-anchor="end">/document-authority</text>
     </g>
 
     <g filter="url(#alift)">
@@ -179,9 +179,9 @@
       <rect x="630" y="324" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
       <rect x="630" y="324" width="4" height="66" rx="2" fill="url(#spineB)"/>
       <circle cx="652" cy="357" r="4" fill="#60A5FA" opacity=".9"/>
-      <text x="670" y="352" font-size="17" font-weight="600" fill="#F8FAFC">Document Analysis</text>
-      <text x="670" y="373" class="mono" font-size="11.5" fill="#64748B">remote · full-text and structure extraction</text>
-      <text x="1120" y="361" class="mono" font-size="11" fill="#475569" text-anchor="end">/document-analysis</text>
+      <text x="670" y="352" font-size="18.5" font-weight="600" fill="#F8FAFC">Document Analysis</text>
+      <text x="670" y="376" class="mono" font-size="13" fill="#94A3B8">remote · full-text and structure extraction</text>
+      <text x="1120" y="352" class="mono" font-size="12.5" fill="#7C8AA3" text-anchor="end">/document-analysis</text>
     </g>
 
     <g filter="url(#alift)">
@@ -190,9 +190,9 @@
       <rect x="630" y="402" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
       <rect x="630" y="402" width="4" height="66" rx="2" fill="url(#spineR)"/>
       <circle cx="652" cy="435" r="4" fill="#FF4D6D" opacity=".9"/>
-      <text x="670" y="430" font-size="17" font-weight="600" fill="#F8FAFC">Reaction Analysis</text>
-      <text x="670" y="451" class="mono" font-size="11.5" fill="#64748B">remote · reaction schemes and conditions</text>
-      <text x="1120" y="439" class="mono" font-size="11" fill="#475569" text-anchor="end">/reaction-analysis</text>
+      <text x="670" y="430" font-size="18.5" font-weight="600" fill="#F8FAFC">Reaction Analysis</text>
+      <text x="670" y="454" class="mono" font-size="13" fill="#94A3B8">remote · reaction schemes and conditions</text>
+      <text x="1120" y="430" class="mono" font-size="12.5" fill="#7C8AA3" text-anchor="end">/reaction-analysis</text>
     </g>
 
     <g filter="url(#alift)">
@@ -201,13 +201,13 @@
       <rect x="630" y="480" width="510" height="66" rx="10" fill="url(#aface)" stroke="#2A3650"/>
       <rect x="630" y="480" width="4" height="66" rx="2" fill="url(#spineB)"/>
       <circle cx="652" cy="513" r="4" fill="#60A5FA" opacity=".9"/>
-      <text x="670" y="508" font-size="17" font-weight="600" fill="#F8FAFC">Markush Analysis</text>
-      <text x="670" y="529" class="mono" font-size="11.5" fill="#64748B">remote · generic chemical structure search</text>
-      <text x="1120" y="517" class="mono" font-size="11" fill="#475569" text-anchor="end">/markush</text>
+      <text x="670" y="508" font-size="18.5" font-weight="600" fill="#F8FAFC">Markush Analysis</text>
+      <text x="670" y="532" class="mono" font-size="13" fill="#94A3B8">remote · generic chemical structure search</text>
+      <text x="1120" y="508" class="mono" font-size="12.5" fill="#7C8AA3" text-anchor="end">/markush</text>
     </g>
   </g>
 
-  <text x="60" y="520" class="mono" font-size="12" fill="#475569">Role-based selective preloading: only the remotes</text>
-  <text x="60" y="542" class="mono" font-size="12" fill="#475569">a user can reach are fetched. Every remote ships</text>
-  <text x="60" y="564" class="mono" font-size="12" fill="#475569">on its own release train.</text>
+  <text x="60" y="520" class="mono" font-size="13.5" fill="#94A3B8">Role-based selective preloading: only the remotes</text>
+  <text x="60" y="542" class="mono" font-size="13.5" fill="#94A3B8">a user can reach are fetched. Every remote ships</text>
+  <text x="60" y="564" class="mono" font-size="13.5" fill="#94A3B8">on its own release train.</text>
 </svg>
