@@ -48,7 +48,7 @@
     <rect x="60" y="68" width="300" height="2" rx="1" fill="url(#jrule)">
       <animate attributeName="width" values="0;300" dur="1s" begin=".2s" fill="freeze"/>
     </rect>
-    <text x="60" y="95" class="mono" font-size="15" fill="#94A3B8">Twelve years, five companies — each one a bigger front-end than the last.</text>
+    <text x="60" y="95" class="mono" font-size="15" fill="#94A3B8">Five companies since 2014. The front-end got bigger at every stop.</text>
     <g transform="translate(972 34)">
       <rect width="168" height="30" rx="15" fill="#DD0031" fill-opacity=".12" stroke="#DD0031" stroke-opacity=".5"/>
       <circle cx="18" cy="15" r="4.5" fill="#22C55E">
@@ -239,6 +239,6 @@
   <!-- footer -->
   <g opacity="1">
     <animate attributeName="opacity" values="0;1" dur=".5s" begin="2.2s" fill="freeze"/>
-    <text x="60" y="778" class="mono" font-size="13.5" fill="#7C8AA3">Every step added a constraint — more users, more teams, more regulation. Same answer each time: better architecture.</text>
+    <text x="60" y="778" class="mono" font-size="13.5" fill="#7C8AA3">Angular since v2. AngularJS rewrites at TCS, trading desks at FIS, micro frontends now.</text>
   </g>
 </svg>

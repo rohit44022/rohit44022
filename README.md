@@ -1,8 +1,13 @@
 <!--
   Rohit Tripathi · GitHub profile README
-  The three SVGs in /assets are hand-built and animated with SMIL + CSS.
+  The four SVGs in /assets are hand-built and animated with SMIL + CSS.
   IMPORTANT: keep them referenced as <img>. GitHub strips animation from SVG
   pasted inline as markup — referenced as <img> they animate fine.
+
+  Colour: GitHub strips inline CSS from markdown, so coloured text here is done
+  with shields.io badges (hex from the SVG palette) and native > [!NOTE] alerts.
+  Palette: DD0031 Angular red · 7C3AED purple · 2563EB blue · 22C55E green ·
+  F59E0B amber · 94A3B8 muted.
 -->
 
 <img src="assets/banner.svg" width="100%" alt="Rohit Tripathi — Senior Front-End Developer, Angular Specialist, Micro Frontend Architect" />
@@ -10,19 +15,25 @@
 <p align="center">
   <a href="https://www.rohitripathi.in"><img src="https://img.shields.io/badge/Portfolio-rohitripathi.in-DD0031?style=for-the-badge&logoColor=white" alt="Portfolio" /></a>
   <a href="mailto:rttripathi44022@gmail.com"><img src="https://img.shields.io/badge/Email-0E1223?style=for-the-badge&logo=gmail&logoColor=DD0031" alt="Email" /></a>
-  <img src="https://img.shields.io/badge/Open_to-Angular_architecture_roles-334155?style=for-the-badge" alt="Open to Angular architecture roles" />
+  <img src="https://img.shields.io/badge/Pune_or_remote-F59E0B?style=for-the-badge&logoColor=white" alt="Based in Pune, open to remote" />
 </p>
 
-### I architect Angular front-ends that stay shippable after the team grows.
+### Angular, mostly. Micro frontends, lately.
 
-Twelve years in, the hard part was never the component. It was the fifteenth team touching the
-same app, the release train nobody could stop, the design system that drifted in three directions.
-So I build **micro frontend shells, shared Angular libraries and state that survives a reload** —
-and I ship them into regulated industries where "it works on my machine" ends the conversation.
+I'm a front-end developer in Pune. I've been writing Angular since v2, which also means
+I've migrated more AngularJS than I'd care to list.
 
-Financial services at **FIS Global** (Credit Suisse, Nomura). Media analytics at **MarketCast**.
-Life sciences at the **American Chemical Society**. Different domains, same job: make a large
-front-end feel like one product.
+Right now I look after the shell app behind a scientific research platform — one host
+loading six independently deployed Angular remotes — plus the component library the rest
+of the org builds on. Not much of that work is components. It's mostly making sure
+eighteen projects can ship on their own schedule without breaking each other.
+
+Before this: trading tools at FIS for the Credit Suisse and Nomura desks, analytics
+dashboards at MarketCast, enterprise migrations at TCS. Regulated industries, mostly,
+which is a polite way of saying nothing ships without an audit trail.
+
+> [!NOTE]
+> Open to **Angular architect** and **front-end platform** roles. Pune or remote.
 
 ---
 
@@ -36,38 +47,44 @@ front-end feel like one product.
 
 <img src="assets/architecture.svg" width="100%" alt="SKP Portal architecture: a Module Federation shell with a manifest-driven loader, module cache, NgRx store and CyberArk OAuth2 guards, dynamically loading six remote Angular applications" />
 
-**SKP Portal** is the Micro Frontend shell behind the Scientific Knowledge Platform at ACS
-International India. I designed and built it end to end with
-[`@angular-architects/module-federation`](https://github.com/angular-architects/module-federation-plugin):
+**SKP Portal** is the shell behind the Scientific Knowledge Platform at ACS International
+India. I built it with
+[`@angular-architects/module-federation`](https://github.com/angular-architects/module-federation-plugin).
+The parts that took the longest to get right:
 
-- **Manifest-driven remote loading** — remotes are declared in a manifest, not hard-wired at build
-  time. Adding a seventh app is a config change, not a shell release.
-- **Loader that behaves under bad networks** — module caching, retry with backoff, and in-flight
-  request cancellation so route-hopping never leaves a half-loaded remote on screen.
-- **Role-based selective preloading** — only the remotes a user's role can actually reach get
-  prefetched, so first paint doesn't pay for the whole platform.
-- **NgRx Store + Effects with session hydration** — state rebuilds after a hard refresh or a token
-  round-trip; users don't restart their work.
-- **CyberArk OAuth2 with multi-guard routes and RBAC** — authentication, entitlement and feature
-  guards compose per route instead of one god-guard.
+<img src="https://img.shields.io/badge/loader-DD0031?style=flat-square&logoColor=white" alt="loader" /> &nbsp;**Remotes come from a manifest, not the build.** Adding a seventh app is a config
+change. Nobody has to cut a shell release for it.
 
-Alongside it I built the **SKP UI Library** — the shared Angular component library now adopted
-across all **18 projects** in the Phoenix initiative, designed in Figma with teams in the US and UK.
+<img src="https://img.shields.io/badge/resilience-7C3AED?style=flat-square&logoColor=white" alt="resilience" /> &nbsp;**The loader assumes the network is bad.** Module caching, retry with backoff, and
+cancelling in-flight requests — so hopping between routes never strands half a remote on screen.
+
+<img src="https://img.shields.io/badge/performance-2563EB?style=flat-square&logoColor=white" alt="performance" /> &nbsp;**Preloading follows your role.** Only the remotes you can actually reach get
+prefetched, so first paint doesn't pay for the whole platform.
+
+<img src="https://img.shields.io/badge/state-38BDF8?style=flat-square&logoColor=white" alt="state" /> &nbsp;**NgRx Store + Effects with session hydration.** A hard refresh or a token round-trip
+rebuilds state instead of throwing away whatever you were in the middle of.
+
+<img src="https://img.shields.io/badge/security-22C55E?style=flat-square&logoColor=white" alt="security" /> &nbsp;**CyberArk OAuth2, multi-guard routes.** Auth, entitlement and feature guards compose
+per route. No single god-guard that everyone is afraid to touch.
+
+Alongside it there's the **SKP UI Library** — the shared Angular component library now used
+across all 18 projects in the Phoenix initiative, designed in Figma with teams in the US and UK.
+One themed, versioned surface instead of eighteen that drift.
 
 ---
 
 ## What I actually reach for
 
-**Framework** — Angular v2 → v20 · AngularJS · Standalone components · Signals-era patterns <br>
-**Architecture** — Micro Frontend (Webpack Module Federation) · Angular Libraries · Monorepo · Component-Driven Design <br>
-**State** — NgRx (Store, Effects, Selectors) · RxJS · Observables · Session hydration <br>
-**UI systems** — Angular Material & CDK · PrimeNG · Bootstrap 5 · Chakra UI · Semantic UI <br>
-**Language** — TypeScript · JavaScript ES6+ · HTML5 · CSS3 · SCSS/SASS <br>
-**Data & viz** — AG Grid · Highcharts · Recharts <br>
-**Security** — CyberArk OAuth2 · Multi-guard route protection · RBAC <br>
-**Cloud & CI** — AWS S3 / CloudFront / Lambda · CI/CD · Git · GitLab · Microsoft TFS <br>
-**Design** — Figma · Bootstrap Studio · VS Blend <br>
-**AI-assisted** — GitHub Copilot · Windsurf · Claude <br>
+<img src="https://img.shields.io/badge/Framework-DD0031?style=flat-square&logoColor=white" alt="Framework" /> &nbsp;Angular v2 → v20 · AngularJS · Standalone components · Signals-era patterns <br>
+<img src="https://img.shields.io/badge/Architecture-7C3AED?style=flat-square&logoColor=white" alt="Architecture" /> &nbsp;Micro Frontend (Webpack Module Federation) · Angular Libraries · Monorepo · Component-Driven Design <br>
+<img src="https://img.shields.io/badge/State-2563EB?style=flat-square&logoColor=white" alt="State" /> &nbsp;NgRx (Store, Effects, Selectors) · RxJS · Observables · Session hydration <br>
+<img src="https://img.shields.io/badge/UI_systems-38BDF8?style=flat-square&logoColor=white" alt="UI systems" /> &nbsp;Angular Material & CDK · PrimeNG · Bootstrap 5 · Chakra UI · Semantic UI <br>
+<img src="https://img.shields.io/badge/Language-22C55E?style=flat-square&logoColor=white" alt="Language" /> &nbsp;TypeScript · JavaScript ES6+ · HTML5 · CSS3 · SCSS/SASS <br>
+<img src="https://img.shields.io/badge/Data_&_viz-F59E0B?style=flat-square&logoColor=white" alt="Data and viz" /> &nbsp;AG Grid · Highcharts · Recharts <br>
+<img src="https://img.shields.io/badge/Security-EF4444?style=flat-square&logoColor=white" alt="Security" /> &nbsp;CyberArk OAuth2 · Multi-guard route protection · RBAC <br>
+<img src="https://img.shields.io/badge/Cloud_&_CI-0EA5E9?style=flat-square&logoColor=white" alt="Cloud and CI" /> &nbsp;AWS S3 / CloudFront / Lambda · CI/CD · Git · GitLab · Microsoft TFS <br>
+<img src="https://img.shields.io/badge/Design-EC4899?style=flat-square&logoColor=white" alt="Design" /> &nbsp;Figma · Bootstrap Studio · VS Blend <br>
+<img src="https://img.shields.io/badge/AI_assisted-A78BFA?style=flat-square&logoColor=white" alt="AI assisted" /> &nbsp;GitHub Copilot · Windsurf · Claude <br>
 
 <p>
   <img src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular" />
@@ -94,39 +111,42 @@ across all **18 projects** in the Phoenix initiative, designed in Figma with tea
 <tr>
 <td width="33%" valign="top">
 
-### SKP Portal
+<img src="https://img.shields.io/badge/SKP_Portal-DD0031?style=for-the-badge&logoColor=white" alt="SKP Portal" />
+
 *Micro Frontend shell · ACS International India*
 
-A Module Federation host that dynamically loads six independently deployed Angular remotes under
-one Scientific Knowledge Platform.
+A Module Federation host that pulls in six independently deployed Angular remotes and makes
+them feel like one application.
 
-- Manifest-driven dynamic remote loader
+- Manifest-driven remote loader
 - Module cache, retry, request cancellation
-- Role-based selective preloading
+- Preloading based on your role
 - NgRx session hydration
 - CyberArk OAuth2 + multi-guard routes
 
 </td>
 <td width="33%" valign="top">
 
-### SKP UI Library
+<img src="https://img.shields.io/badge/SKP_UI_Library-7C3AED?style=for-the-badge&logoColor=white" alt="SKP UI Library" />
+
 *Shared Angular library · 18 projects*
 
-The component library the whole Phoenix initiative builds on — one accessible, themed, versioned
-surface instead of eighteen drifting ones.
+The component library the Phoenix initiative builds on. Started because four teams had four
+different buttons.
 
 - Component-driven design system
-- Published Angular library + semver
-- Figma collaboration with US/UK teams
-- Adopted across every Phoenix project
+- Published Angular library, semver
+- Figma work with the US and UK teams
+- In use across every Phoenix project
 
 </td>
 <td width="33%" valign="top">
 
-### Position Manager
+<img src="https://img.shields.io/badge/Position_Manager-2563EB?style=for-the-badge&logoColor=white" alt="Position Manager" />
+
 *Cleared Derivatives · FIS Global*
 
-Position utility for **Credit Suisse** and **Nomura** trading desks, where a slow grid is a
+Position utility for the **Credit Suisse** and **Nomura** desks, where a slow grid is a
 business problem, not a UX nitpick.
 
 - AG Grid tuned for high-throughput data
@@ -154,7 +174,7 @@ business problem, not a UX nitpick.
 </p>
 
 <p align="center">
-  <img width="98%" src="https://streak-stats.demolab.com?user=rohit44022&hide_border=true&background=0E1223&border=334155&stroke=334155&ring=DD0031&fire=DD0031&currStreakLabel=F8FAFC&sideLabels=94A3B8&dates=475569&sideNums=F8FAFC&currStreakNum=F8FAFC" alt="GitHub streak" />
+  <img width="98%" src="https://streak-stats.demolab.com?user=rohit44022&hide_border=true&background=0E1223&border=334155&stroke=334155&ring=DD0031&fire=DD0031&currStreakLabel=F8FAFC&sideLabels=94A3B8&dates=94A3B8&sideNums=F8FAFC&currStreakNum=F8FAFC" alt="GitHub streak" />
 </p>
 
 <p align="center">
@@ -169,9 +189,9 @@ business problem, not a UX nitpick.
 
 ## Currently
 
-**Deep in** — Micro Frontend architecture · Angular v20 · Signals · NgRx · design systems at scale <br>
-**Exploring** — Module Federation runtime strategies · front-end platform engineering · AI-assisted development workflows <br>
-**Open to** — Angular architect and front-end platform roles, Pune or remote <br>
+<img src="https://img.shields.io/badge/deep_in-DD0031?style=flat-square&logoColor=white" alt="deep in" /> &nbsp;Micro frontend architecture, Angular v20, signals, design systems that more than one team uses <br>
+<img src="https://img.shields.io/badge/figuring_out-7C3AED?style=flat-square&logoColor=white" alt="figuring out" /> &nbsp;Module Federation runtime strategies, and how much of my job AI tooling actually takes off my plate <br>
+<img src="https://img.shields.io/badge/open_to-F59E0B?style=flat-square&logoColor=white" alt="open to" /> &nbsp;Angular architect and front-end platform roles, Pune or remote <br>
 
 ---
 
@@ -182,4 +202,4 @@ business problem, not a UX nitpick.
 
 <br/>
 
-> *Good architecture is the one nobody has to talk about six months later.*
+Happy to talk shop about micro frontends — including the parts that didn't work.

@@ -207,7 +207,7 @@
     </g>
   </g>
 
-  <text x="60" y="520" class="mono" font-size="13.5" fill="#94A3B8">Role-based selective preloading: only the remotes</text>
-  <text x="60" y="542" class="mono" font-size="13.5" fill="#94A3B8">a user can reach are fetched. Every remote ships</text>
-  <text x="60" y="564" class="mono" font-size="13.5" fill="#94A3B8">on its own release train.</text>
+  <text x="60" y="520" class="mono" font-size="13.5" fill="#94A3B8">Preloading follows your role — you only download</text>
+  <text x="60" y="542" class="mono" font-size="13.5" fill="#94A3B8">the remotes you can actually open. Each remote</text>
+  <text x="60" y="564" class="mono" font-size="13.5" fill="#94A3B8">deploys on its own schedule.</text>
 </svg>
